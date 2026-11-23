@@ -41,4 +41,26 @@
       }
     </fs-chip-select>
   </fs-label-field>
+  <fs-label-field>
+    <fs-label>
+      Chip Select with an image
+    </fs-label>
+    <fs-chip-select
+        [size]="size"
+        [image]="person?.image"
+        (select)="pickPerson($event)">
+      <fs-chip-select-trigger>
+        {{ person?.name || 'Nobody' }}
+      </fs-chip-select-trigger>
+      @for (option of people; track option.name) {
+        <fs-chip-select-option [value]="option">
+          <fs-chip
+              [size]="size"
+              [image]="option.image">
+            {{ option.name }}
+          </fs-chip>
+        </fs-chip-select-option>
+      }
+    </fs-chip-select>
+  </fs-label-field>
 </div>

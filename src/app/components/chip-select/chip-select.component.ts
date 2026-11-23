@@ -6,13 +6,12 @@ import {
   Component,
   ContentChild,
   ContentChildren,
-  EventEmitter,
-  Input,
   OnDestroy,
-  Output,
   QueryList,
   ViewChild,
   inject,
+  input,
+  output,
 } from '@angular/core';
 
 import {
@@ -59,16 +58,22 @@ export class FsChipSelectComponent implements OnDestroy, AfterContentInit {
   @ContentChildren(FsChipSelectOptionComponent)
   public options: QueryList<FsChipSelectOptionComponent>;
 
-  @Input() public size: 'small' | 'tiny' | 'micro' | 'large' | 'medium' = 'medium';
-  @Input() public backgroundColor: string;
-  @Input() public borderColor: string;
-  @Input() public color: string;
-  @Input() public shape: 'round' | 'square' = 'round';
-  @Input() public outlined: boolean;
-  @Input() public disabled: boolean = false;
-  @Input() public outlineDash: boolean;
+  public size = input<'small' | 'tiny' | 'micro' | 'large' | 'medium'>('medium');
+  public backgroundColor = input<string>();
+  public borderColor = input<string>();
+  public color = input<string>();
+  public shape = input<'round' | 'square'>('round');
+  public outlined = input<boolean>();
+  public disabled = input<boolean>(false);
+  public outlineDash = input<boolean>();
+  /**
+   * A picture of what is picked, such as its avatar, at the chip's left edge:
+   * the chip's own image, as round as the chip and as tall, not something drawn
+   * inside the trigger.
+   */
+  public image = input<string>();
 
-  @Output() public select = new EventEmitter<any>();
+  public select = output<any>();
 
   public isOpen = false;
 

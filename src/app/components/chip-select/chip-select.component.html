@@ -2,14 +2,15 @@
     #chip
     cdkOverlayOrigin
     #overlayOrigin="cdkOverlayOrigin"
-    [disabled]="disabled"
-    [size]="size"
-    [backgroundColor]="backgroundColor"
-    [borderColor]="borderColor"
-    [color]="color"
-    [shape]="shape"
-    [outlined]="outlined"
-    [outlineDash]="outlineDash"
+    [disabled]="disabled()"
+    [size]="size()"
+    [backgroundColor]="backgroundColor()"
+    [borderColor]="borderColor()"
+    [color]="color()"
+    [shape]="shape()"
+    [outlined]="outlined()"
+    [outlineDash]="outlineDash()"
+    [image]="image()"
     (click)="toggleDropdown()">
   <div class="fs-chip-select-trigger">
     @if (trigger) {

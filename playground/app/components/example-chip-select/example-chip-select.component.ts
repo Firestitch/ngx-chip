@@ -8,6 +8,7 @@ import { MatSelect } from '@angular/material/select';
 import { FsLabelModule } from '@firestitch/label';
 import { FsMessage } from '@firestitch/message';
 
+import { FsChipComponent } from '../../../../src/app/components/chip/chip.component';
 import { FsChipSelectComponent } from '../../../../src/app/components/chip-select/chip-select.component';
 import { FsChipSelectTriggerDirective } from '../../../../src/app/components/chip-select/chip-select-trigger.directive';
 import { FsChipSelectOptionComponent } from '../../../../src/app/components/chip-select/chip-select-option.component';
@@ -25,6 +26,7 @@ import { FsChipSelectOptionComponent } from '../../../../src/app/components/chip
     MatLabel,
     MatSelect,
     MatOption,
+    FsChipComponent,
     FsChipSelectComponent,
     FsChipSelectTriggerDirective,
     FsChipSelectOptionComponent,
@@ -43,7 +45,18 @@ export class ExampleChipSelectComponent {
     { value: 'aircraft_model', label: 'Aircraft model' },
   ];
 
+  public people = [
+    { name: 'Alex Morgan', image: '/assets/headshot2.jpg' },
+    { name: 'Sam Lee', image: '/assets/headshot2.jpg' },
+  ];
+
+  public person = this.people[0];
+
   private _message = inject(FsMessage);
+
+  public pickPerson(person: { name: string; image: string }) {
+    this.person = person;
+  }
 
   public onSelect(value: string) {
     const option = this.filterOptions.find(opt => opt.value === value);
