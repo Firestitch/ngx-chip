@@ -5,6 +5,7 @@ import { FsExampleModule } from '@firestitch/example';
 import { ExampleComponent } from '../example/example.component';
 import { KitchenSinkComponent } from '../kitchen-sink/kitchen-sink.component';
 import { ExampleColorsComponent } from '../example-colors/example-colors.component';
+import { ExampleIconBalanceComponent } from '../example-icon-balance/example-icon-balance.component';
 import { ExampleChipSelectComponent } from '../example-chip-select/example-chip-select.component';
 import { ExampleSortableComponent } from '../example-sortable/example-sortable.component';
 import { ExampleSortableSelectedComponent } from '../example-sortable-selected/example-sortable-selected.component';
@@ -22,6 +23,7 @@ import { ExampleSingleSelectionComponent } from '../example-single-selection/exa
         KitchenSinkComponent,
         ExampleComponent,
         ExampleColorsComponent,
+        ExampleIconBalanceComponent,
         ExampleChipSelectComponent,
         ExampleSortableComponent,
         ExampleSortableSelectedComponent,

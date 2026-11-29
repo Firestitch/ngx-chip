@@ -123,6 +123,7 @@ implements AfterContentInit, OnDestroy {
   // change-detection pass, and deriving it means parsing a hex string.
   private _derivedColor: string = null;
   private _derivedColorFor: string;
+  private _derivedLight = false;
 
   // Only here for its `changes` stream, which a single ContentChild does not have.
   // Comparing chipSubcontentTemplateRef by reference on every check would be unsafe:
@@ -222,6 +223,17 @@ implements AfterContentInit, OnDestroy {
     return this.color || this.contrastColor || this._backgroundContrast();
   }
 
+  /**
+   * A pale fill whose ink the chip worked out itself: the chips a dark page
+   * redraws (chip.component.scss) as a deep tint of the ink with the pale fill
+   * as its text, so a status chip reads as the same colour on both pages rather
+   * than a light patch on a dark one. A host's own `color` or `contrastColor`
+   * is a deliberate pairing, so the chip leaves those alone.
+   */
+  public get lightFill(): boolean {
+    return !this.color && !this.contrastColor && !!this._backgroundContrast() && this._derivedLight;
+  }
+
   public actionClick(action, event: MouseEvent) {
     if(action.click) {
       action.click(event);
@@ -267,6 +279,7 @@ implements AfterContentInit, OnDestroy {
     if (background !== this._derivedColorFor) {
       this._derivedColorFor = background;
       this._derivedColor = null;
+      this._derivedLight = false;
 
       if (background && background !== 'transparent') {
         const rgb = this._parseColor(background);
@@ -275,7 +288,8 @@ implements AfterContentInit, OnDestroy {
           // Light backgrounds get a very dark shade of their own hue so the text
           // reads as part of the chip's colour rather than a flat grey; dark
           // backgrounds fall back to white for legibility.
-          this._derivedColor = this._isLight(rgb) ? this._darken(rgb) : '#fff';
+          this._derivedLight = this._isLight(rgb);
+          this._derivedColor = this._derivedLight ? this._darken(rgb) : '#fff';
         }
       }
     }

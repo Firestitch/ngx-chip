@@ -1,0 +1,86 @@
+// The rules on trial. Each size's text-side padding is named once as --balance-pad
+// (fs-chip's own: 10px, 8px medium and small, 6px tiny, 5px micro); the icon side
+// is then a share of it. The 3px is the margin fs-chip already puts after the last
+// suffix, so the icon box lands at the share. Doubled classes outrank the chip's
+// own encapsulated rules, which are injected after this page's.
+.icon-balance {
+  margin-bottom: 28px;
+
+  .fs-chip {
+    --balance-pad: 10px;
+
+    &.size-medium,
+    &.size-small {
+      --balance-pad: 8px;
+    }
+
+    &.size-tiny {
+      --balance-pad: 6px;
+    }
+
+    &.size-micro {
+      --balance-pad: 5px;
+    }
+  }
+}
+
+.icon-balance.icon-balance-middle .fs-chip:not(.shape-square) {
+  --balance-share: 0.6;
+}
+
+.icon-balance.icon-balance-even .fs-chip:not(.shape-square) {
+  --balance-share: 1;
+}
+
+.icon-balance.icon-balance-middle,
+.icon-balance.icon-balance-even {
+  .fs-chip.fs-chip:not(.shape-square) {
+    &.suffixable,
+    &.selected {
+      padding-right: max(0px, calc(var(--balance-pad) * var(--balance-share) - 3px));
+    }
+
+    &.iconed:not(.imaged) {
+      padding-left: calc(var(--balance-pad) * var(--balance-share));
+    }
+  }
+}
+
+// Corners, to see how the end's shape changes what looks even
+.icon-balance.icon-balance-corner-soft .fs-chip.fs-chip {
+  border-radius: 10px;
+}
+
+.icon-balance.icon-balance-corner-square .fs-chip.fs-chip {
+  border-radius: 6px;
+}
+
+.icon-balance-controls {
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.icon-balance-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.icon-balance-note {
+  font-size: 13px;
+  color: var(--fs-color-text-muted, rgba(0, 0, 0, 0.54));
+  margin-bottom: 12px;
+}
+
+.icon-balance-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.icon-balance-size {
+  width: 64px;
+  font-size: 12px;
+  color: var(--fs-color-text-muted, rgba(0, 0, 0, 0.54));
+}

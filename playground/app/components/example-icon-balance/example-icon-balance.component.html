@@ -1,0 +1,54 @@
+<div class="icon-balance-controls fs-row.gap-lg.wrap">
+  <mat-button-toggle-group [(ngModel)]="corner">
+    <mat-button-toggle value="pill">Pill</mat-button-toggle>
+    <mat-button-toggle value="soft">10px corner</mat-button-toggle>
+    <mat-button-toggle value="square">6px corner</mat-button-toggle>
+  </mat-button-toggle-group>
+  <mat-checkbox [(ngModel)]="filled">Filled</mat-checkbox>
+</div>
+
+@for (variant of variants; track variant.name) {
+  <div
+      class="icon-balance icon-balance-{{ variant.name }} icon-balance-corner-{{ corner }}"
+      [class.icon-balance-filled]="filled">
+    <div class="icon-balance-title">{{ variant.title }}</div>
+    <div class="icon-balance-note">{{ variant.note }}</div>
+    @for (row of sizes; track row.name) {
+      <div class="icon-balance-row">
+        <div class="icon-balance-size">{{ row.name }}</div>
+        @for (item of trailing; track item.icon) {
+          <fs-chip
+              [outlined]="!filled"
+              [backgroundColor]="filled ? '#e8eefc' : null"
+              [size]="row.size">
+            <ng-template
+              fsChipSuffix
+              [icon]="item.icon">
+            </ng-template>
+            {{ item.label }}
+          </fs-chip>
+        }
+        <fs-chip
+            [outlined]="!filled"
+            [backgroundColor]="filled ? '#e8eefc' : null"
+            [selected]="true"
+            [size]="row.size">
+          Picked
+        </fs-chip>
+        <fs-chip
+            [outlined]="!filled"
+            [backgroundColor]="filled ? '#e8eefc' : null"
+            [icon]="'person'"
+            [size]="row.size">
+          Leading
+        </fs-chip>
+        <fs-chip
+            [outlined]="!filled"
+            [backgroundColor]="filled ? '#e8eefc' : null"
+            [size]="row.size">
+          Text only
+        </fs-chip>
+      </div>
+    }
+  </div>
+}

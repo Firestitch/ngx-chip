@@ -7,6 +7,20 @@
   pointer-events: none;
 }
 
+// A PALE CHIP ON A DARK PAGE: a deep tint of its own ink with the pale fill as
+// its text, the way a dark interface draws a tag. Left as it is, a status
+// chip's pastel fill (a Material 100 shade, picked for a white page) is a light
+// patch on a dark one. Only chips whose ink the chip derived itself carry
+// .light-fill (see lightFill); a host's own pairing is never redrawn. Important,
+// as the fill and ink are inline styles. Read off the marker on <html> that
+// @firestitch/style's dark tokens read, so it flips with them; :host-context,
+// as this sheet is scoped to the component and a bare :root never matches.
+:host-context(.theme-dark) .fs-chip.light-fill,
+:host-context([data-theme='dark']) .fs-chip.light-fill {
+  background-color: color-mix(in srgb, var(--fs-chip-ink) 60%, var(--fs-surface-background, #232428)) !important;
+  color: var(--fs-chip-fill) !important;
+}
+
 .fs-chip {
   user-select: none;
   transition: box-shadow 280ms cubic-bezier(.4,0,.2,1);
