@@ -1,6 +1,8 @@
+<!-- Test hooks (@firestitch/test, guide/fs-hooks.md): on the chip itself, not the host, as fs-chips renders the chip outside it -->
 <ng-template>
   <div
       class="fs-chip"
+      data-fs="chip"
       (click)="clicked($event)"
       [style.backgroundColor]="chipBackgroundColor"
       [style.padding]="padding"
@@ -41,6 +43,8 @@
       <div class="prefixes">
         @for (chipPrefix of chipPrefixes; track chipPrefix) {
           <fs-chip-prefix
+              data-fs-part="prefix"
+              [attr.data-fs-name]="chipPrefix.icon"
               [ngClass]="{ 'clickable': chipPrefix.click.observed }"
               [icon]="chipPrefix.icon"
               [color]="chipPrefix.color || chipColor"
@@ -76,6 +80,8 @@
       <div class="suffixes">
         @for (chipSuffix of chipSuffixes; track chipSuffix) {
           <fs-chip-suffix
+              data-fs-part="suffix"
+              [attr.data-fs-name]="chipSuffix.tooltip || chipSuffix.icon"
               [ngClass]="{ 'clickable': chipSuffix.click.observed }"
               [icon]="chipSuffix.icon"
               [link]="chipSuffix.link"
@@ -88,6 +94,7 @@
         }
         @if (removed.observed && removable) {
           <fs-chip-suffix
+            data-fs-part="remove"
             [ngClass]="{ 'clickable': true }"
             [icon]="'cancel'"
             [color]="chipColor"
