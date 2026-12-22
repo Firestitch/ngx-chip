@@ -12,6 +12,7 @@ import { ExampleSortableSelectedComponent } from '../example-sortable-selected/e
 import { ExampleWithArrayComponent } from '../example-with-array/example-with-array.component';
 import { ExampleWithCustomCompareComponent } from '../example-with-custom-compare/example-with-custom-compare.component';
 import { ExampleSingleSelectionComponent } from '../example-single-selection/example-single-selection.component';
+import { ExampleTextContextComponent } from '../example-text-context/example-text-context.component';
 
 
 @Component({
@@ -30,6 +31,7 @@ import { ExampleSingleSelectionComponent } from '../example-single-selection/exa
         ExampleWithArrayComponent,
         ExampleWithCustomCompareComponent,
         ExampleSingleSelectionComponent,
+        ExampleTextContextComponent,
     ],
 })
 export class ExamplesComponent {

@@ -1,0 +1,58 @@
+.contexts {
+  margin-bottom: 20px;
+}
+
+.context {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0 0 20px;
+}
+
+.context-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.context-bold {
+  font-weight: bold;
+}
+
+// The Material dialog title's own type, so it shows here without opening one
+.context-dialog-title {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: 0.0125em;
+}
+
+.context-italic {
+  font-style: italic;
+}
+
+.context-uppercase {
+  text-transform: uppercase;
+}
+
+.context-spaced {
+  letter-spacing: 0.2em;
+}
+
+.context-tall {
+  line-height: 3;
+}
+
+.context-other {
+  text-align: center;
+  text-indent: 20px;
+  text-shadow: 1px 1px 2px red;
+  word-spacing: 10px;
+  font-variant: small-caps;
+}
+
+.context-link {
+  color: inherit;
+  text-decoration: underline;
+}

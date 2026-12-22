@@ -1,0 +1,115 @@
+<div class="contexts">
+  <div class="context" data-context="normal">
+    <span class="context-name">Normal text</span>
+    <ng-container [ngTemplateOutlet]="chips"></ng-container>
+  </div>
+  <div class="context small" data-context="small">
+    <span class="context-name">Small text</span>
+    <ng-container [ngTemplateOutlet]="chips"></ng-container>
+  </div>
+  <div class="context context-bold" data-context="bold">
+    <span class="context-name">Bold text</span>
+    <ng-container [ngTemplateOutlet]="chips"></ng-container>
+  </div>
+  <h1 class="context" data-context="h1">
+    <span class="context-name">Heading 1</span>
+    <ng-container [ngTemplateOutlet]="chips"></ng-container>
+  </h1>
+  <h2 class="context" data-context="h2">
+    <span class="context-name">Heading 2</span>
+    <ng-container [ngTemplateOutlet]="chips"></ng-container>
+  </h2>
+  <div class="context context-dialog-title" data-context="dialog-title-sized">
+    <span class="context-name">Dialog title</span>
+    <ng-container [ngTemplateOutlet]="chips"></ng-container>
+  </div>
+  @for (context of contexts; track context.name) {
+    <div
+        class="context context-{{ context.name }}"
+        [attr.data-context]="context.name">
+      <span class="context-name">{{ context.label }}</span>
+      <ng-container [ngTemplateOutlet]="chips"></ng-container>
+    </div>
+  }
+  <a
+      class="context context-link"
+      href="#"
+      data-context="link"
+      (click)="$event.preventDefault()">
+    <span class="context-name">Underlined link</span>
+    <ng-container [ngTemplateOutlet]="chips"></ng-container>
+  </a>
+</div>
+
+<button
+    mat-stroked-button
+    type="button"
+    (click)="openDialog(dialog)">
+  Open in a dialog title
+</button>
+
+<ng-template #dialog>
+  <h1
+      mat-dialog-title
+      data-context="dialog">
+    <div class="context">
+      <span class="context-name">Dialog title</span>
+      <ng-container [ngTemplateOutlet]="chips"></ng-container>
+    </div>
+  </h1>
+  <mat-dialog-content data-context="dialog-content">
+    <div class="context">
+      <span class="context-name">Dialog text</span>
+      <ng-container [ngTemplateOutlet]="chips"></ng-container>
+    </div>
+  </mat-dialog-content>
+</ng-template>
+
+<ng-template #chips>
+  <div class="context-chips">
+    @for (item of sizes; track item.name) {
+      <fs-chip
+          [size]="item.size">
+        {{ item.name }}
+      </fs-chip>
+    }
+  </div>
+  <div class="context-chips">
+    @for (item of sizes; track item.name) {
+      <fs-chip
+          [size]="item.size">
+        <ng-template fsChipPrefix>
+          &#64;
+        </ng-template>
+        {{ item.name }}
+        <ng-template fsChipSubcontent>
+          Subcontent
+        </ng-template>
+      </fs-chip>
+    }
+    <fs-chip
+        width="110px"
+        [wrap]="true">
+      Wrapped onto two lines
+    </fs-chip>
+  </div>
+  <div class="context-chips">
+    @for (item of sizes; track item.name) {
+      <fs-chip-select
+          [size]="item.size">
+        <fs-chip-select-trigger>
+          {{ item.name }}
+        </fs-chip-select-trigger>
+      </fs-chip-select>
+    }
+  </div>
+  <fs-chips>
+    @for (item of sizes; track item.name) {
+      <fs-chip
+          [size]="item.size"
+          [value]="item.name">
+        {{ item.name }} in chips
+      </fs-chip>
+    }
+  </fs-chips>
+</ng-template>

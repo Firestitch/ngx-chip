@@ -20,6 +20,12 @@
   gap: 5px;
   max-width: 100%;
 
+  // Each chip sits on a line of text, whose height and indent would otherwise
+  // follow the text around it and space the chips apart
+  font-size: 14px;
+  line-height: normal;
+  text-indent: 0;
+
   &.orientation-vertical {
     gap: 8px;
     flex-direction: column;

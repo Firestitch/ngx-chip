@@ -21,6 +21,31 @@
   color: var(--fs-chip-fill) !important;
 }
 
+// THE CHIP CONTAINS ITS TEXT: a table row, a bold label, a dialog title or a
+// link around it changes nothing about how it looks. Every inherited text style
+// is set here, and the size again in pixels per size below, never a percentage,
+// which would scale with the text around it.
+//
+// Still inherited: the font family, as only the application knows its body font,
+// and the color, for a chip with no fill of its own (see chipColor).
+//
+// Inside :where() so it weighs less than any application rule of two classes
+// aimed at the chip, such as `.fs-attribute-tag .fs-chip { font-size: 13px }`.
+:where(.fs-chip) {
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  font-variant: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-transform: none;
+  text-align: start;
+  text-indent: 0;
+  text-shadow: none;
+  white-space: normal;
+}
+
 .fs-chip {
   user-select: none;
   transition: box-shadow 280ms cubic-bezier(.4,0,.2,1);
@@ -31,6 +56,13 @@
   padding: 0px 10px;
   min-width: 0;
   box-sizing: border-box;
+
+  // A link around the chip paints its underline through the text inside it, which
+  // text-decoration: none here cannot undo, as the line belongs to the link. It is
+  // not painted through a float, and a float does nothing else to a flex item.
+  > * {
+    float: left;
+  }
 
   &.shape-round {
     border-radius: 16px;
@@ -203,11 +235,11 @@
     text-overflow: ellipsis;
     flex: 1;
     line-height: normal;
+  }
 
-    .fs-chip-subcontent {
-      font-size: 85%;
-    }
-    
+  // Beside .fs-chip-content rather than inside it, so each size's own rule wins
+  .fs-chip-subcontent {
+    font-size: 12px;
   }
 
   // Opt-in via [wrap], for a chip whose width is dictated by what surrounds it.
@@ -282,9 +314,12 @@
 
   &.size-medium {
     padding: 0 8px;
-    font-size: 90%;
+    font-size: 12.5px;
     min-height: 25px;
-    line-height: normal;
+
+    .fs-chip-subcontent {
+      font-size: 10.5px;
+    }
 
     .image {
       height: 26px;
@@ -321,9 +356,12 @@
 
   &.size-small {
     padding: 0 8px;
-    font-size: 85%;
+    font-size: 12px;
     min-height: 24px;
-    line-height: normal;
+
+    .fs-chip-subcontent {
+      font-size: 10px;
+    }
 
     .image {
       height: 24px;
@@ -361,10 +399,13 @@
   &.size-tiny {
     padding: 0 6px;
     min-height: 18px;
-    line-height: normal;
 
     .fs-chip-content {
-      font-size: 75%;
+      font-size: 10.5px;
+    }
+
+    .fs-chip-subcontent {
+      font-size: 9px;
     }
 
     &.prefixable:not(.imaged) {
@@ -401,10 +442,13 @@
   &.size-micro {
     padding: 0 5px;
     min-height: 16px;
-    line-height: normal;
 
     .fs-chip-content {
-      font-size: 65%;
+      font-size: 9px;
+    }
+
+    .fs-chip-subcontent {
+      font-size: 7.5px;
     }
 
     &.prefixable:not(.imaged) {
